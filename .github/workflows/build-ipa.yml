@@ -1,0 +1,26 @@
+name: Build EoSD iOS IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install CMake if needed
+        run: brew list cmake || brew install cmake
+
+      - name: Build and Package IPA
+        run: |
+          chmod +x ios/build_ios.sh ios/package_ipa.sh
+          ./ios/build_ios.sh
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: th06-ios-ipa
+          path: build-ios/*.ipa
